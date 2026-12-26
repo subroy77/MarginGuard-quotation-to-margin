@@ -1,33 +1,27 @@
-# MarginGuard RFQ — WeRoute Manufacturing Intelligence
+# MarginGuard — Manufacturing Pricing Intelligence
 
-A self-contained browser demo for RFQ-to-cost, margin estimation and basic commercial-risk screening aimed at manufacturing SMEs.
+Interactive single-file browser MVP for manufacturing quotation costing, margin estimation and preliminary commercial-risk screening.
 
-## Run locally
-Open `index.html` in a modern browser. No build step, server or API key is required.
+## Run
+Open `index.html` in a modern browser. No build step, backend or API key is required.
 
-## Demo features
-- Three illustrative manufacturing RFQ profiles (machined shaft, SS304 bracket, electrical panel)
-- Editable quantity, material, machine/labour, setup/tooling, scrap, overhead, freight, target margin and GST inputs
-- Live deterministic costing and margin calculation
-- Basic keyword-based commercial risk flags
-- TXT upload into editable RFQ notes
-- Quotation draft JSON download
-- Tally-style XML preview/download
+## Interactive demo features
+- Three illustrative plant contexts and sample RFQs (machined shaft, SS304 bracket, electrical panel)
+- Editable multi-line BOM with HSN label, quantity, raw-material rate, machine/labour, setup/tooling, scrap and finishing
+- Live cost composition, estimated total cost, recommended quote, gross margin, margin value and GST view
+- Commercial checklist for payment-term exposure, LD/penalty, drawing/ECN uncertainty, delivery and commodity risks
+- TXT/CSV upload into editable notes (not automatic extraction)
+- Illustrative material-rate variance card (not sourced from Tally or purchase records)
+- Quotation JSON and XML-style draft export
+- Responsive browser interface; all processing stays client-side
 
-## Important limitations
-This is a Stage 1 demonstration, not production software:
-- Sample profiles and costing inputs are illustrative; validate all assumptions with manufacturing SMEs.
-- TXT upload only; no PDF/OCR, drawing/CAD interpretation or LLM-based extraction.
-- Risk checks are simple heuristics, not comprehensive contract analysis or legal advice.
-- Tally output is a draft preview. No live TallyPrime connection, schema validation, posting or ERP sync exists.
-- No backend, authentication, tenant isolation, persistence, audit trail, or SaaS deployment configuration is included.
-- No quotation should be issued commercially without human verification of inputs, tax treatment, specifications and terms.
+## Transparency / limitations
+This is an interactive demo using illustrative data, not production software. Costing is deterministic and should be validated with real manufacturing cases. Risk checks are keyword/rule-based, not legal advice or complete contract review. Upload does not extract BOMs or clauses. Historical rates are simulated. XML is a draft preview, not a validated TallyPrime voucher. No live Tally/ERP connection, AI/LLM, backend, authentication, database, audit trail, or customer-facing quote workflow is implemented. No uploaded data is sent to a server by this static page.
 
-## Suggested next engineering stages
-1. Test the costing model with real anonymized factory quotations and actual-cost records.
-2. Add document extraction with evidence-linked fields and human confirmation.
-3. Define a configurable manufacturing cost model (routing, BOM, setup amortization, cycle time, yield, subcontracting, overhead and financing).
-4. Build a local Tally bridge with explicit read/write permissions and validated payloads.
-5. Add backend, authentication, tenant isolation, audit logging and secure deployment.
-6. Measure quote accuracy and post-order margin variance in a customer pilot.
-
+## Next engineering steps
+1. Validate costing formulas and assumptions with anonymized real RFQs and actual order costs.
+2. Implement document extraction with field-level evidence and human approval.
+3. Add routing, cycle-time, yield, setup amortization, subcontracting and financing cost models.
+4. Build and test a local Tally bridge with controlled permissions and actual voucher validation.
+5. Add backend, authentication, tenant isolation, audit logging and secure operational deployment.
+6. Pilot quote-versus-actual margin tracking to quantify business value.
